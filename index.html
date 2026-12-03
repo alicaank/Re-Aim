@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Re-Aim: Correcting Trajectory Drift in Frozen Video World Models</title>
+  <meta name="description" content="Re-Aim corrects trajectory drift in frozen video world models without updating generator weights. Explore camera paths, generated views, and results across eight world models.">
+  <meta property="og:title" content="Re-Aim: Correcting Trajectory Drift in Frozen Video World Models">
+  <meta property="og:description" content="Camera control without retraining. Explore Re-Aim through interactive trajectories, generated views, and results across eight world models.">
+  <meta property="og:image" content="assets/img/reaim-teaser.webp">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#101c30">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=trajectory-1">
+  <link rel="stylesheet" href="assets/css/presentation.css?v=paper-cover-1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Page sections">
+    <div class="wrap-wide nav-inner">
+      <a class="wordmark" href="#top">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 26 12 19 9 11 27 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><path d="m5 26 8-5 5-9 9-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="26" r="3" fill="currentColor"/><circle cx="27" cy="5" r="3" fill="currentColor"/></svg>
+        <span>Re-Aim</span>
+      </a>
+      <div class="section-links">
+        <a href="#watch">Demo</a>
+        <a href="#method">Method</a>
+        <a href="#examples">Examples</a>
+        <a href="#results">Results</a>
+        <a href="#sim">Simulation</a>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </nav>
+
+  <header class="masthead" id="top">
+    <div class="wrap masthead-layout">
+      <div class="cover-copy">
+        <h1><span class="cover-name">Re-Aim<span class="title-colon">:</span></span>
+          <span class="cover-subtitle">Correcting Trajectory Drift in Frozen Video World Models</span></h1>
+        <ul class="authors" aria-label="Authors">
+          <li>Alican Karaömer<sup>1</sup></li>
+          <li>Yordanka Velikova<sup>1,4</sup></li>
+          <li>Liming Kuang<sup>1,4</sup></li>
+          <li>Luca Collorone<sup>1,4</sup></li>
+          <li>Sarah Parisot<sup>2</sup></li>
+          <li>Mert Kiray<sup>1,4</sup></li>
+          <li>Weihang Li<sup>1,4</sup></li>
+          <li>HyunJun Jung<sup>3</sup></li>
+          <li>Benjamin Busam<sup>1,4</sup></li>
+        </ul>
+        <ul class="affiliations" aria-label="Affiliations">
+          <li><sup>1</sup>Technical University of Munich</li>
+          <li><sup>2</sup>Microsoft</li>
+          <li><sup>3</sup>LG Corporation</li>
+          <li><sup>4</sup>Munich Center for Machine Learning (MCML)</li>
+        </ul>
+        <p class="cover-description">After each generated chunk, Re-Aim measures where the camera went and steers the next commands back to the planned path. No training.</p>
+        <nav class="cover-actions" aria-label="Project resources">
+          <a class="cover-demo" href="https://github.com/alicaank/Re-Aim"><svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+          <a href="#watch">Demo</a>
+          <a href="#bibtex">BibTeX</a>
+        </nav>
+      </div>
+      <figure class="cover-scene">
+        <div class="cover-image"><img id="cover-frame" src="assets/frames/matrixgame_9bc29652_ours_480.jpg" width="1280" height="704" fetchpriority="high" alt="Re-Aim follows the staircase at frame 480"></div>
+        <div class="cover-controls" role="group" aria-label="Choose the view at frame 480">
+          <button type="button" data-cover-run="open" aria-pressed="false">World model</button>
+          <button type="button" data-cover-run="ours" aria-pressed="true">Re-Aim</button>
+          <button type="button" data-cover-run="target" aria-pressed="false">Recording</button>
+        </div>
+        <figcaption><span>Matrix-Game 3.5 <span aria-hidden="true">/</span> Frame 480</span>
+          <a class="zoom" href="assets/img/reaim-teaser.webp" data-alt="Paper teaser showing the generation steps, staircase views, measured camera paths, and results across eight models.">View full teaser <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The player: real scenes from the paper, the camera paths from above and what every run generated -->
+    <section class="hero" id="watch" aria-label="Rollouts">
+      <div class="wrap-wide">
+        <div class="demo-panel">
+        <div class="demo-intro">
+          <div>
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Interactive demo</p>
+            <h2>Follow the camera</h2>
+          </div>
+          <p class="hero-lead">Drag the divider to compare, or pick a frame on the trajectory.</p>
+        </div>
+        <div class="picker" role="tablist" aria-label="Choose a scene"></div>
+        <div class="scene-summary">
+          <div class="scene-identity"><h3 class="scene-model">SANA-WM</h3><p class="scene-caption"></p></div>
+          <div class="scene-summary-actions">
+            <div class="scene-improvement"><output class="scene-gain">79×</output><span class="scene-gain-label">lower position error vs. World model in this scene</span></div>
+            <button class="demo-fullscreen" type="button" aria-pressed="false" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <figure class="map">
+            <div class="map-header"><span>Camera trajectory</span><output class="map-frame">Frame 480</output></div>
+            <div class="map-surface">
+            <svg class="map-svg" viewBox="0 0 1000 1000" role="slider" tabindex="0" aria-labelledby="map-title" aria-describedby="map-help map-timing" aria-valuemin="1" aria-valuemax="480" aria-valuenow="480">
+              <title id="map-title">Camera paths seen from above</title>
+              <defs>
+                <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+                  <path d="M100 0H0V100" fill="none" class="grid-line"/>
+                </pattern>
+                <clipPath id="map-clip"><rect data-map-bounds x="0" y="0" width="1000" height="1000"/></clipPath>
+              </defs>
+              <g clip-path="url(#map-clip)">
+                <rect data-map-bounds class="map-bg" x="0" y="0" width="1000" height="1000"/>
+                <rect data-map-bounds x="0" y="0" width="1000" height="1000" fill="url(#grid)"/>
+                <g class="map-paths"></g>
+                <g class="map-live"></g>
+              </g>
+            </svg>
+            <div class="map-tooltip" hidden></div>
+            </div>
+            <div class="map-controls" role="group" aria-label="Trajectory view">
+              <button type="button" class="map-fit" data-fit="all" aria-pressed="true">Fit paths</button>
+              <button type="button" class="map-fit" data-fit="plan" aria-pressed="false">Focus plan</button>
+            </div>
+            <p class="map-help" id="map-help">Drag a path or use the arrow keys to change frames.</p>
+            <p class="map-timing" id="map-timing">Images show five keyframes.</p>
+            <div class="err-strip" hidden></div>
+            <figcaption class="map-caption"><span class="readout"></span></figcaption>
+          </figure>
+
+          <div class="screens">
+            <div class="comparison-controls" role="group" aria-label="Choose comparison">
+              <button class="comparison-btn" type="button" data-base="open" aria-pressed="true">World model vs. Re-Aim</button>
+              <button class="comparison-btn" type="button" data-base="reaim" aria-pressed="false">Re-Aim w/o gain compensation vs. Re-Aim</button>
+            </div>
+            <div class="screen-grid" hidden></div>
+            <div class="wipe">
+              <div class="wipe-media">
+                <span class="wipe-line" aria-hidden="true"></span>
+                <span class="tag tag-open w-tag-l">World model</span>
+                <span class="tag tag-ours w-tag-r">Re-Aim</span>
+                <figure class="inset"><figcaption class="tag tag-target">Recording</figcaption></figure>
+                <input class="wipe-range" type="range" min="0" max="100" value="50" aria-label="Move the divider between World model and Re-Aim">
+              </div>
+            </div>
+            <div class="transport">
+              <button class="play" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span class="play-label">Play</span></button>
+              <div class="scrub-wrap">
+                <input class="scrub" type="range" min="0" max="4" step="1" value="0" aria-label="Frame">
+                <div class="scrub-ticks" aria-hidden="true"></div>
+              </div>
+              <span class="time" aria-live="off"></span>
+              <div class="views" role="group" aria-label="View">
+                <button class="view-btn" type="button" data-view="wipe" aria-pressed="true">Compare</button>
+                <button class="view-btn" type="button" data-view="grid" aria-pressed="false">All four views</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="legend" aria-label="Legend">
+          <li><button class="trajectory-toggle" type="button" data-path="plan" aria-pressed="true"><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" class="lg-plan"/></svg>Planned path</button></li>
+          <li><button class="trajectory-toggle" type="button" data-path="open" aria-pressed="true"><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" class="lg-open"/></svg>World model</button></li>
+          <li><button class="trajectory-toggle" type="button" data-path="reaim" aria-pressed="true"><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" class="lg-reaim"/></svg>Re-Aim w/o gain compensation</button></li>
+          <li><button class="trajectory-toggle" type="button" data-path="ours" aria-pressed="true"><svg width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" class="lg-ours"/></svg>Re-Aim</button></li>
+          <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" class="lg-start"/></svg>Start</li>
+          <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" class="lg-mark"/></svg>Current position</li>
+        </ul>
+        </div>
+        <div class="project-facts" aria-label="Study overview">
+          <div><strong>0</strong><span>Generator weight updates</span></div>
+          <div><strong data-model-count>8</strong><span>World models evaluated</span></div>
+          <div><strong>2</strong><span>Benchmarks: DL3DV &amp; RealEstate10K</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose method-section" id="method" aria-labelledby="method-h">
+      <div class="wrap section-heading">
+        <p class="eyebrow">Method</p>
+        <h2 id="method-h">Correct the next<br>camera command</h2>
+        <p>After each generated chunk, Re-Aim estimates the camera pose and re-aims the next commands. The world model stays frozen.</p>
+      </div>
+      <figure class="wide-figure wrap-wide method-diagram">
+        <a class="zoom" href="assets/img/reaim-method.webp"><img src="assets/img/reaim-method.webp" alt="The frozen world model generates a chunk. Re-Aim measures its camera pose, aims the next commands toward the plan, and scales them down when motion gain exceeds one." loading="lazy" width="2900" height="831"></a>
+        <figcaption>Blue arrows carry the corrected camera commands back to the world model.</figcaption>
+      </figure>
+      <div class="wrap method-overview">
+        <ol class="steps">
+          <li>
+            <h3>Estimate the camera pose</h3>
+            <p>A geometry model estimates camera poses from the generated frames. The estimates use a fixed scale calibrated from the first frame.</p>
+          </li>
+          <li>
+            <h3>Re-aim the next chunk</h3>
+            <p>We construct a path from the estimated pose to the planned pose at the end of the next chunk, then express its motion in the generator's assumed camera frame.</p>
+          </li>
+          <li>
+            <h3>Compensate the motion gain</h3>
+            <p>If the model moves farther than commanded, Re-Aim estimates this motion gain online and divides the next commands by it. The gain is bounded below by one, so commands are never enlarged.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="prose" id="examples" aria-labelledby="examples-h">
+      <div class="wrap section-heading">
+        <p class="eyebrow">Generated views</p>
+        <h2 id="examples-h">Compare the views</h2>
+        <p class="lede">Each world model against Re-Aim, with the recorded view at the planned pose as inset. One example is a failure case.</p>
+      </div>
+      <div class="wrap-wide">
+        <div class="gallery-toolbar">
+          <div class="gallery-filters" role="group" aria-label="Filter examples by model"></div>
+          <p class="gallery-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="ex-grid"></div>
+        <button class="gallery-more" type="button" aria-expanded="false">Show all 9 examples <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-h">
+      <div class="wrap section-heading">
+        <p class="eyebrow">Evaluation</p>
+        <h2 id="results-h">Eight world models.<br>Two benchmarks.</h2>
+        <p class="lede">We evaluate six models on 52 DL3DV scenes (480 frames) and two on 30 RealEstate10K clips (240 frames). Position error is measured without aligning the trajectory to the plan.</p>
+      </div>
+      <div class="wrap-wide">
+        <div class="benchmark-highlights" aria-label="Selected mean position error reductions"></div>
+        <p class="benchmark-scope">Selected DL3DV results: mean position error over 52 scenes, Re-Aim versus World model.</p>
+        <div class="chart-panel">
+        <div class="chart-panel-heading"><h3>Results by model</h3></div>
+        <div class="chart-controls" role="radiogroup" aria-label="Metric"></div>
+        <div class="chart" aria-describedby="chart-note"></div>
+        <p id="chart-note" class="chart-note"></p>
+        <details class="table-details">
+          <summary>Full results table</summary>
+          <div class="table-scroll"><table class="results-table"></table></div>
+          <p class="table-note">WorldScore aspects other than camera control were scored for World model and Re-Aim only. VMem uses the pose-memory variant of Re-Aim.</p>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose drift-section" aria-labelledby="drift">
+      <div class="wrap section-heading">
+        <p class="eyebrow">Rollout analysis</p>
+        <h2 id="drift">How drift builds<br>over time</h2>
+        <p>Without feedback the position error accumulates over the whole rollout. With Re-Aim it stays lower and grows more slowly.</p>
+      </div>
+      <figure class="wide-figure wrap-wide">
+        <a class="zoom" href="assets/img/fig_time_compact.svg"><img src="assets/img/fig_time_compact.svg" alt="Position error over time for six models, comparing World model, Re-Aim w/o gain compensation, and Re-Aim on a shared logarithmic axis." loading="lazy" width="2400" height="398"></a>
+        <figcaption>Position error per frame: median over scenes (line) and middle half (band).</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose sim" id="sim" aria-labelledby="sim-h">
+      <div class="wrap section-heading">
+        <p class="eyebrow">Simulation</p>
+        <h2 id="sim-h">Try the motion model</h2>
+        <p>A 2D camera following a plan in 24-frame chunks. Change the motion gain, direction error and measurement noise.</p>
+      </div>
+      <div class="wrap-wide">
+        <div class="sim-presets" role="radiogroup" aria-label="Kind of model"></div>
+        <div class="sim-stage">
+          <div class="sim-left">
+            <svg class="sim-map" viewBox="0 0 1000 560" role="img" aria-label="Toy camera paths seen from above"></svg>
+            <div class="sim-transport">
+              <button class="play sim-play" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span class="play-label">Play</span></button>
+              <input class="sim-scrub scrub" type="range" min="0" max="480" step="1" value="480" aria-label="Frame of the toy rollout">
+            </div>
+            <div class="sim-toggles" role="group" aria-label="Show or hide">
+              <button class="sim-toggle" type="button" data-arm="open" aria-pressed="true"><i class="key key-open"></i>World model</button>
+              <button class="sim-toggle" type="button" data-arm="reaim" aria-pressed="true"><i class="key key-reaim"></i>Re-Aim w/o gain compensation</button>
+              <button class="sim-toggle" type="button" data-arm="full" aria-pressed="true"><i class="key key-ours"></i>Re-Aim</button>
+            </div>
+            <p class="sim-note">2D simulation; distances are normalized by the planned path length.</p>
+          </div>
+          <div class="sim-right">
+            <label class="slider" for="sim-gain"><span>Gain: distance moved per unit commanded <output></output></span>
+              <input id="sim-gain" type="range" min="0.3" max="2.4" step="0.05" value="1.6"></label>
+            <label class="slider" for="sim-turn"><span>Turn: angle between commanded and actual motion <output></output></span>
+              <input id="sim-turn" type="range" min="-20" max="20" step="1" value="0"></label>
+            <label class="slider" for="sim-noise"><span>Noise of the camera measurement <output></output></span>
+              <input id="sim-noise" type="range" min="0" max="0.3" step="0.01" value="0.01"></label>
+            <h3 class="sim-sub">Mean distance from the plan</h3>
+            <div class="sim-bars"></div>
+            <p class="sim-ghat"></p>
+            <h3 class="sim-sub">Distance from the plan per frame, log scale</h3>
+            <svg class="sim-err" viewBox="0 0 400 170" role="img" aria-label="Distance from the plan per frame, as a share of the path length"></svg>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <h3 class="why">Effect of motion gain</h3>
+        <p>Re-aiming alone overshoots when a model moves farther than commanded, and the camera oscillates around the plan; in this simplified model it becomes unstable above a gain of two.</p>
+        <p>Gain compensation divides the commands by the estimated gain, bounded below by one. On SANA-WM it reduces the path length from 5.6 to 1.5 times the plan and the position error by a further 2.5×.</p>
+      </div>
+    </section>
+
+    <section class="prose citation-section" aria-labelledby="bibtex">
+      <div class="wrap citation-layout">
+        <div><p class="eyebrow">BibTeX</p>
+        <h2 id="bibtex">Citation</h2>
+        <p>Re-Aim<br><span>Karaömer, Velikova, Kuang, Collorone, Parisot, Kiray, Li, Jung, Busam</span></p></div>
+        <div class="bib">
+          <pre><code id="bibtex-text">@misc{karaomer2026reaim,
+  title  = {{Re-Aim}: Correcting Trajectory Drift
+            in Frozen Video World Models},
+  author = {Kara{\"o}mer, Alican and Velikova, Yordanka
+            and Kuang, Liming and Collorone, Luca
+            and Parisot, Sarah and Kiray, Mert
+            and Li, Weihang and Jung, HyunJun
+            and Busam, Benjamin},
+  year   = {2026}
+}</code></pre>
+          <button class="copy" type="button" data-copy="#bibtex-text">Copy BibTeX</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="footer-brand" href="#top">Re-Aim</a>
+      <p><a href="https://github.com/alicaank/Re-Aim">github.com/alicaank/Re-Aim</a></p>
+    </div>
+  </footer>
+
+  <dialog class="figure-dialog" aria-label="Enlarged paper figure">
+    <div class="figure-dialog-toolbar"><span>Paper figure</span><a class="figure-original" href="assets/img/fig_setup.svg" target="_blank" rel="noopener">Open figure ↗</a><button type="button" class="figure-close" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div>
+    <img class="figure-dialog-image" alt="">
+  </dialog>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/frames.js?v=1"></script>
+  <script src="assets/js/videos.js"></script>
+  <script src="assets/js/common.js?v=reaim-2"></script>
+  <script src="assets/js/player.js?v=reaim-2"></script>
+  <script src="assets/js/sim.js?v=reaim-2"></script>
+  <script src="assets/js/results.js?v=reaim-2"></script>
+  <script src="assets/js/examples.js?v=reaim-2"></script>
+  <script src="assets/js/presentation.js?v=paper-cover-1"></script>
+</body>
+</html>

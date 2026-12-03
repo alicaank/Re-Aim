@@ -1,0 +1,9 @@
+{
+  "patches/dreamx.patch": "922e5060e8ccf13abd41d55b31f1eca850baf7c379495434d805283721e6b044",
+  "patches/lyra.patch": "085051965cf143fd37a7da201beb3771ece6369b101efbca8f3313eeac04943f",
+  "patches/matrixgame.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patches/sana.patch": "5759fd61f4df35e8c8462a180808a80ec2ebdb4b59cc141f490ad6f208fb89d1",
+  "patches/worldplay.patch": "d0e81d186577bb7da95a333ecfab51c4e475cd0a37064eb7eefe2b8c8779f655",
+  "patches/worldwarp.patch": "8847868b159b17be2ecb50ab4ce4410823bdf0b7dc50cdbb8637e1635817e8d6",
+  "patches/vipe.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

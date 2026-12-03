@@ -1,0 +1,92 @@
+{
+  "matrixgame": {
+    "label": "Matrix-Game 3.5",
+    "scale_strategy": "metric",
+    "direction": "c2w",
+    "axes": "opencv",
+    "repo": {
+      "path": "sota_repos/matrix_game/Matrix-Game-3.5",
+      "url": "https://github.com/Riemann-Dynamics/Matrix-Game-3.5.git",
+      "commit": "fbf7def0693ae14f745ba35bf2a26215d4ef991d",
+      "patch": "patches/matrixgame.patch"
+    },
+    "python": "baselines/venv_mg35/bin/python",
+    "status": "local_adapter_available",
+    "notes": "Metric metadata drives the adapter; native action encoding remains model-owned."
+  },
+  "lyra": {
+    "label": "Lyra-2",
+    "scale_strategy": "anchor_depth",
+    "direction": "w2c",
+    "axes": "opencv",
+    "repo": {
+      "path": "lyra",
+      "url": "https://github.com/nv-tlabs/lyra.git",
+      "commit": "9fffc9adc37004091ecf26ef03abfb3abdf4d59a",
+      "patch": "patches/lyra.patch"
+    },
+    "python": "@CONDA_ROOT@/envs/framecrafter/bin/python",
+    "status": "local_adapter_available",
+    "notes": "Final native DA3/MoGe anchor depth; 96 history padding frames are not generated time."
+  },
+  "dreamx": {
+    "label": "DreamX-World",
+    "scale_strategy": "native_callback",
+    "direction": "c2w",
+    "axes": "opencv",
+    "repo": {
+      "path": "analysis/plan_base_restart_20261008/model_readiness_20261027/repos/dreamx",
+      "url": "https://github.com/AMAP-ML/DreamX-World.git",
+      "commit": "a1f4c6e5e45600718e5236955f2e0702e53fc275",
+      "patch": "patches/dreamx.patch"
+    },
+    "python": "analysis/plan_base_restart_20261008/model_readiness_20261027/envs/dreamx/bin/python",
+    "status": "local_adapter_available",
+    "notes": "Camera indices are [0,1,5,...]; decoded feedback is delayed by three frames. Keep its adapter-specific alignment."
+  },
+  "worldwarp": {
+    "label": "WorldWarp",
+    "scale_strategy": "anchor_depth",
+    "direction": "c2w",
+    "axes": "opencv",
+    "repo": {
+      "path": "analysis/plan_base_restart_20261008/model_readiness_20261027/repos/worldwarp",
+      "url": "https://github.com/HyoKong/WorldWarp.git",
+      "commit": "0396b801c278546d01a6618a18e5a5c2a154c0a1",
+      "patch": "patches/worldwarp.patch"
+    },
+    "python": "analysis/plan_base_restart_20261008/model_readiness_20261027/envs/worldwarp312/bin/python",
+    "status": "experimental",
+    "notes": "TTT3R scale fitted on initial input, then transferred at every source window through shared emitted-frame depth. Fixed reference gauge for control; current native gauge for commands and memory."
+  },
+  "sana": {
+    "label": "SANA-WM",
+    "scale_strategy": "metric",
+    "direction": "c2w",
+    "axes": "opencv",
+    "repo": {
+      "path": "analysis/plan_base_restart_20261008/model_readiness_20261027/repos/sana",
+      "url": "https://github.com/NVlabs/Sana.git",
+      "commit": "25adaaf02ad501c27be2c376b6b49b349cbcbe52",
+      "patch": "patches/sana.patch"
+    },
+    "python": "analysis/plan_base_restart_20261008/model_readiness_20261027/envs/sana/bin/python",
+    "status": "experimental",
+    "notes": "Metric sidecar conversion, 24-frame chunks; preserve cached past camera conditioning."
+  },
+  "worldplay": {
+    "label": "HY-WorldPlay",
+    "scale_strategy": "native_callback",
+    "direction": "w2c",
+    "axes": "opencv",
+    "repo": {
+      "path": "sota_repos/worldplay",
+      "url": "https://github.com/Tencent-Hunyuan/HY-WorldPlay",
+      "commit": "1588e1336e842b03b0a7860c654ebd7c46bb065e",
+      "patch": "patches/worldplay.patch"
+    },
+    "python": "baselines/venv_worldplay/bin/python",
+    "status": "requires_native_units",
+    "notes": "Fresh runtime native geometry provider required; unavailable without one. No numeric default or batch-scale injection."
+  }
+}

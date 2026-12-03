@@ -1,0 +1,35 @@
+{
+  "dreamx": [
+    {
+      "repo": "GD-ML/DreamX-World-5B",
+      "destination": "dreamx"
+    }
+  ],
+  "worldwarp": [
+    {
+      "repo": "imsuperkong/worldwarp",
+      "destination": "worldwarp"
+    },
+    {
+      "repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "destination": "worldwarp/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "exclude": [
+        "assets/*",
+        "examples/*"
+      ]
+    }
+  ],
+  "sana": [
+    {
+      "repo": "Efficient-Large-Model/SANA-WM_streaming",
+      "destination": "sana_streaming"
+    },
+    {
+      "repo": "Efficient-Large-Model/gemma-2-2b-it",
+      "destination": "gemma2",
+      "exclude": [
+        "gemma-2-2b-it.safetensors"
+      ]
+    }
+  ]
+}

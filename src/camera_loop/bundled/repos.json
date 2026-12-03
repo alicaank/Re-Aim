@@ -1,0 +1,44 @@
+{
+  "matrixgame": {
+    "path": "sota_repos/matrix_game/Matrix-Game-3.5",
+    "url": "https://github.com/Riemann-Dynamics/Matrix-Game-3.5.git",
+    "commit": "fbf7def0693ae14f745ba35bf2a26215d4ef991d",
+    "patch": "patches/matrixgame.patch"
+  },
+  "lyra": {
+    "path": "lyra",
+    "url": "https://github.com/nv-tlabs/lyra.git",
+    "commit": "9fffc9adc37004091ecf26ef03abfb3abdf4d59a",
+    "patch": "patches/lyra.patch"
+  },
+  "worldplay": {
+    "path": "sota_repos/worldplay",
+    "url": "https://github.com/Tencent-Hunyuan/HY-WorldPlay",
+    "commit": "1588e1336e842b03b0a7860c654ebd7c46bb065e",
+    "patch": "patches/worldplay.patch"
+  },
+  "dreamx": {
+    "path": "analysis/plan_base_restart_20261008/model_readiness_20261027/repos/dreamx",
+    "url": "https://github.com/AMAP-ML/DreamX-World.git",
+    "commit": "a1f4c6e5e45600718e5236955f2e0702e53fc275",
+    "patch": "patches/dreamx.patch"
+  },
+  "worldwarp": {
+    "path": "analysis/plan_base_restart_20261008/model_readiness_20261027/repos/worldwarp",
+    "url": "https://github.com/HyoKong/WorldWarp.git",
+    "commit": "0396b801c278546d01a6618a18e5a5c2a154c0a1",
+    "patch": "patches/worldwarp.patch"
+  },
+  "sana": {
+    "path": "analysis/plan_base_restart_20261008/model_readiness_20261027/repos/sana",
+    "url": "https://github.com/NVlabs/Sana.git",
+    "commit": "25adaaf02ad501c27be2c376b6b49b349cbcbe52",
+    "patch": "patches/sana.patch"
+  },
+  "vipe": {
+    "path": "vipe",
+    "url": "https://github.com/nv-tlabs/vipe.git",
+    "commit": "95a8816947602ddc26fcb7a80bea4f9313059578",
+    "patch": "patches/vipe.patch"
+  }
+}

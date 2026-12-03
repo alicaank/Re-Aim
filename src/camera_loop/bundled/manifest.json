@@ -1,0 +1,290 @@
+[
+  {
+    "path": "analysis/plan_base_restart_20261008/baseline_loop_20261028/arms.json",
+    "sha256": "d27fe8c9a67086c940c6e28a06d25b0322a1c0a0cdb29b52726194ac2633fb33"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/anchor_scale.py",
+    "sha256": "c0eb30f4c440674c28ffa0b93b1b4224b838345ff84380a1cc428c3760ccb518"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/lyra_plugin.py",
+    "sha256": "a20eb0439c4ea378e9ad592309c307666dfbc786edb391277e81c6c2d9827ac2"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/lyra_run.py",
+    "sha256": "e561c7e22e7d75d25f1aac4e234fcfe41648ef8b45b8c4ddb2cd86fcf2bc0c32"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/mg35_stream_launch.py",
+    "sha256": "04a8996e9e706f5e2e93771b9d9a060217ad80b07ee799a926171e18b69c4902"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/mg35_stream_run.py",
+    "sha256": "ace899dc4ad282f0468c6a0f660968f0dd1b0a93135895ffded794a5a538cc19"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/checked_common.py",
+    "sha256": "760649b172de19668aacbd9d88e4abfb3ca952ba7951f2d23bd959ddb965d61f"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/continuation_guard.py",
+    "sha256": "59f2be03ee36eae9c06d946707bd8235d9b710e729727b84c53736c9fd57a032"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/geometry_quality.py",
+    "sha256": "fdd373f56d8662d54296abfd012ff3a136bd7be020250b591f03e49a85203780"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/guarded_observer.py",
+    "sha256": "155180fa20917b6098980e70fec3f7e9947b1fb4ac3a5b3dc277d220838b29c7"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/lyra_plugin_v3.py",
+    "sha256": "f2a445045eeffcf54642790e9afd6930f9a9eeaa1872d3c601875a2e75e20578"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/lyra_v3.py",
+    "sha256": "d31a7794119eeb11150d9a413ffc1d0f23ed6d7c41bc5b5bb44bf2b7bf388854"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/observer_worker.py",
+    "sha256": "affd93adaa9d86458e06efda8c3fe5fb0679ed4dee429f56e405bf7777fdfb47"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/sana_v3.py",
+    "sha256": "8b0859c295ccdeb5fed5a8355778da42d5d02cce4b043b968b317263ee993e00"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/anchor_scale.py",
+    "sha256": "c0eb30f4c440674c28ffa0b93b1b4224b838345ff84380a1cc428c3760ccb518"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/common.py",
+    "sha256": "cb9012c1b1ea36588243a8b877997ffbc31f42760b978088d0229523c72482f6"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/da3_worker.py",
+    "sha256": "0056c3013e9e90152918741bf5dc067b2a01dd6ade381d205e1f3a9a79ecc47d"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/lyra_plugin.py",
+    "sha256": "c139218adb67c3a55cb2f608a4d231d7cc196b7199568f5e85a9df31533a14fe"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/lyra_run.py",
+    "sha256": "e561c7e22e7d75d25f1aac4e234fcfe41648ef8b45b8c4ddb2cd86fcf2bc0c32"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/realized_pose.py",
+    "sha256": "9ace0ec9824ec598a70508e9f7ed8b1bd848faea8d41d893f20c16f3cdef359b"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/sana_run.py",
+    "sha256": "54d2f716c85a30a05e191cf69dd22fc792b14fbbdc4d6f0bd4fa64dd3f227b6b"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/ttt3r.py",
+    "sha256": "19a03a3b03868845b6c0dee89053fab498936108414feb30bac10a3da38dbe26"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/snapshots/worldwarp_run.py",
+    "sha256": "52677274e79c2bc961a11181e165198118f4b67b447939f4630e241a8e2c0c37"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/source_manifest.json",
+    "sha256": "9e47a8c3bb46d15eeee7ae24ed2af1864c60d605c4871ff139c879532d14fb3b"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v3_20261030/worldwarp_v3.py",
+    "sha256": "c8b6d1071368c59132978a13c8b5fd749189f20a349fae7bae2673154e0cdfe5"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/README.md",
+    "sha256": "f763389a75bcbeccb71c65964c49c82d57733f1d9a4f81e41fd6df42fd3fba37"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/checked_common.py",
+    "sha256": "760649b172de19668aacbd9d88e4abfb3ca952ba7951f2d23bd959ddb965d61f"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/continuation_guard.py",
+    "sha256": "59f2be03ee36eae9c06d946707bd8235d9b710e729727b84c53736c9fd57a032"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/gain_rule.py",
+    "sha256": "6661bdfd67c4cc5c1023892013c22fea8583f0dcfff7d7ecf88c2ecb41cd3de3"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/geometry_quality.py",
+    "sha256": "fdd373f56d8662d54296abfd012ff3a136bd7be020250b591f03e49a85203780"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/guarded_observer.py",
+    "sha256": "155180fa20917b6098980e70fec3f7e9947b1fb4ac3a5b3dc277d220838b29c7"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/lyra_plugin_v3.py",
+    "sha256": "e25d3cd5b6cd2e8e74a0cf27d8e094c22e650ac0f2bd0228cb2d9dcf57600067"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/lyra_v3.py",
+    "sha256": "d31a7794119eeb11150d9a413ffc1d0f23ed6d7c41bc5b5bb44bf2b7bf388854"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/observer_worker.py",
+    "sha256": "affd93adaa9d86458e06efda8c3fe5fb0679ed4dee429f56e405bf7777fdfb47"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/sana_v3.py",
+    "sha256": "a2f78cd2f9aee7c3933591393b2d4010ea0dc5be9139701875205c305c14d7ac"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/anchor_scale.py",
+    "sha256": "c0eb30f4c440674c28ffa0b93b1b4224b838345ff84380a1cc428c3760ccb518"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/common.py",
+    "sha256": "37ba32e0f0e8b9a96496cd5a3a6873be547d3f576cd2a315d8ef33a550ec841c"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/da3_worker.py",
+    "sha256": "0056c3013e9e90152918741bf5dc067b2a01dd6ade381d205e1f3a9a79ecc47d"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/lyra_plugin.py",
+    "sha256": "69073125fc23af9820ccf7ecca2a23aed15dc36ba816a3a29f56a99761ca19d2"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/lyra_run.py",
+    "sha256": "cc059762a469118eb21c3ff80fbe0110237c2ede5d36dd5c75b3e14643b570e0"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/realized_pose.py",
+    "sha256": "9ace0ec9824ec598a70508e9f7ed8b1bd848faea8d41d893f20c16f3cdef359b"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/sana_run.py",
+    "sha256": "af456d730a10368bbdb8deaf159f8667319f4f3cedff66c719e58441bf1538e5"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/ttt3r.py",
+    "sha256": "19a03a3b03868845b6c0dee89053fab498936108414feb30bac10a3da38dbe26"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/snapshots/worldwarp_run.py",
+    "sha256": "c1714902203472d0d1c186faa1fe3f18feaf91b19c4aa7540a23c544a10e0817"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/source_manifest.json",
+    "sha256": "bd1f9fa90037550d0bb7de192d223046ed07f659cd9c863c20051b0fe1955d75"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/correction_v4_gaincum_20261109/worldwarp_v3.py",
+    "sha256": "bedfb5ae7e9f8432310560ca39f82e8f886b8b2d213aa8ae8c27a82fabb4010d"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/execution_metrics.py",
+    "sha256": "1c0222abb17736df938eaaa7f186d233620181678df467ceeb472a82a9667523"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/continuous_eval_20261029/scale_20261030/measure80.py",
+    "sha256": "aafd5073a503e512e6b568a08721d5f92b54ea13da1c922551ffa87566d8e3b9"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/fair_common_20261025/causal_units.py",
+    "sha256": "a1f1e16ef39ca1bc6f8c078f5bc4689c6157dd60a6b2f4f9f7f7dde9f5695a4f"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/fair_common_20261025/fair_common.py",
+    "sha256": "b93641dad7f28563e7ce9732fbcc83b35ea7dc36a516ab690d20d9d84d535a0f"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/fair_common_20261025/wp_fair.py",
+    "sha256": "5ce5d350c426348878cf7d555b29a0ede0a3388aa511104511649bcb7e579364"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/long_domain_20261028/score_long.py",
+    "sha256": "6aba86d8100f9e9920a142f9a711df9bcf58d70f3006078123b77cb677baeaa5"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/lyra2_plugins/precompute_t5_captions.py",
+    "sha256": "fee7ba8c3834cfa9981fc6c67c627003da4193ea091284dee1d3dd6aa3e6225e"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/lyra2_plugins/run_t5_captions.sh",
+    "sha256": "db400e3e6b485d7d5a77e9b1e6ee6cf283d729c2905121271e6fa462f8ad9d96"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/common.py",
+    "sha256": "cb9012c1b1ea36588243a8b877997ffbc31f42760b978088d0229523c72482f6"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/dreamx_run.py",
+    "sha256": "977fefb29ba451977458428bc16f07ddddf15d0a35722cee6f940865363bad06"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/dreamx_run_gainproj.py",
+    "sha256": "5b138242af2abda998fff5fce979d110c20c2caede8feef58629faf92c092dbe"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/mg35_camera.py",
+    "sha256": "fb3cb2ae987fbd6dafc8f19e7a280ba98f9d6d62f0e6dc4ba299be7fbc4d1095"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/reference_crop.py",
+    "sha256": "a48da92233f7b3efd7818feb779826658b8f80432e12e77d7d122134d307aeab"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/sana_kv_offload.py",
+    "sha256": "211f4938aeb533968fb4acbe0fd76091e812d6c94ab2966dc0a7d358e4e72da9"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/sana_run.py",
+    "sha256": "c6c5c7a915395052f0313eddac3f417c977213efb409f5084910abe2ecb9490f"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/score_pair.py",
+    "sha256": "6a93c1eb13f4d97a6ce0acc1af63228203b2796332521bcaf67feed538373fb3"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/new_models_loop_20261028/worldwarp_run.py",
+    "sha256": "52677274e79c2bc961a11181e165198118f4b67b447939f4630e241a8e2c0c37"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/pose_observer/da3_worker.py",
+    "sha256": "0056c3013e9e90152918741bf5dc067b2a01dd6ade381d205e1f3a9a79ecc47d"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/pose_observer/realized_pose.py",
+    "sha256": "9ace0ec9824ec598a70508e9f7ed8b1bd848faea8d41d893f20c16f3cdef359b"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/vipe_eval_20261030/camera.py",
+    "sha256": "6aa9753c2ce47a208befdbd3ef23a875c54c829def950322f91bafd7e7f3d11d"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/vipe_eval_20261030/score.py",
+    "sha256": "fed2f6f2267702764015b7784d1ea1d6a5051456a1615edfe714624b623467ae"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/vipe_eval_20261030/test_camera.py",
+    "sha256": "b7498c0ffa2babff9aa10f27d9c0837d838547aad3999dc066e13ecc4ff578c4"
+  },
+  {
+    "path": "analysis/plan_base_restart_20261008/vipe_eval_20261030/worker.py",
+    "sha256": "e3cf4953d0c42ecd10314111ffdc76e9d16c4020495e267e896145c0a2dfb098"
+  },
+  {
+    "path": "sota_repos/matrix_game/Matrix-Game-3.5/diffsynth/core/data/unified_dataset.py",
+    "sha256": "959a9a3c13e7cd9be5283520dda43ae3a5ae854ec6428463b8ed052193ac2a2c"
+  },
+  {
+    "path": "sota_repos/matrix_game/Matrix-Game-3.5/examples/wanvideo/pipeline/mosaic/validation.py",
+    "sha256": "43755cc15bf8108826d33de1388868910df20d970c828844cd07ae2aef7dd6a6"
+  },
+  {
+    "path": "training_runs/joint_samplerfix_20261012/evaluate_recorded.py",
+    "sha256": "b6ff380090d00a0b21ddaae472b8ed7be88c22f0d0e031939b17744a573206b2"
+  }
+]

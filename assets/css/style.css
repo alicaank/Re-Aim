@@ -404,6 +404,7 @@ p { margin: 0 0 1rem; }
 .steps p { margin: 0; }
 
 .wide-figure { margin: 2rem auto 0; }
+.video-figure video { display: block; width: 100%; height: auto; border-radius: 4px; background: #000; }
 .wide-figure img, .side-figure img { width: 100%; border-radius: 4px; background: #fff; }
 .zoom { display: block; cursor: zoom-in; }
 figcaption { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.4; }

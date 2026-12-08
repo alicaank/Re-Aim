@@ -1,0 +1,56 @@
+{
+  "matrixgame": {
+    "label": "Matrix-Game 3.5",
+    "scale_strategy": "metric",
+    "direction": "c2w",
+    "axes": "opencv",
+    "python": "baselines/venv_mg35/bin/python",
+    "status": "local_adapter_available",
+    "notes": "Metric metadata drives the adapter; native action encoding remains model-owned."
+  },
+  "lyra": {
+    "label": "Lyra-2",
+    "scale_strategy": "anchor_depth",
+    "direction": "w2c",
+    "axes": "opencv",
+    "python": "@CONDA_ROOT@/envs/reaim/bin/python",
+    "status": "local_adapter_available",
+    "notes": "Final native DA3/MoGe anchor depth; 96 history padding frames are not generated time."
+  },
+  "dreamx": {
+    "label": "DreamX-World",
+    "scale_strategy": "native_callback",
+    "direction": "c2w",
+    "axes": "opencv",
+    "python": "analysis/reaim/native/envs/dreamx/bin/python",
+    "status": "local_adapter_available",
+    "notes": "Camera indices are [0,1,5,...]; decoded feedback is delayed by three frames. Keep its adapter-specific alignment."
+  },
+  "worldwarp": {
+    "label": "WorldWarp",
+    "scale_strategy": "anchor_depth",
+    "direction": "c2w",
+    "axes": "opencv",
+    "python": "analysis/reaim/native/envs/worldwarp312/bin/python",
+    "status": "experimental",
+    "notes": "TTT3R scale fitted on initial input, then transferred at every source window through shared emitted-frame depth. Fixed reference gauge for control; current native gauge for commands and memory."
+  },
+  "sana": {
+    "label": "SANA-WM",
+    "scale_strategy": "metric",
+    "direction": "c2w",
+    "axes": "opencv",
+    "python": "analysis/reaim/native/envs/sana/bin/python",
+    "status": "experimental",
+    "notes": "Metric sidecar conversion, 24-frame chunks; preserve cached past camera conditioning."
+  },
+  "worldplay": {
+    "label": "HY-WorldPlay",
+    "scale_strategy": "native_callback",
+    "direction": "w2c",
+    "axes": "opencv",
+    "python": "baselines/venv_worldplay/bin/python",
+    "status": "requires_native_units",
+    "notes": "Fresh runtime native geometry provider required; unavailable without one. No numeric default or batch-scale injection."
+  }
+}

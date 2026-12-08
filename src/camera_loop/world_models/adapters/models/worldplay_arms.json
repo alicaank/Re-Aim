@@ -1,0 +1,5 @@
+[
+  {"name": "baseline", "write": "commanded"},
+  {"name": "correction", "write": "commanded", "replan": true},
+  {"name": "correction_gain", "write": "commanded", "replan": true, "gain_compensation": true}
+]

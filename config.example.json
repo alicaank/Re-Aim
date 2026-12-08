@@ -1,0 +1,23 @@
+{
+  "models": [
+    "lyra",
+    "sana",
+    "matrixgame",
+    "worldwarp",
+    "dreamx",
+    "worldplay"
+  ],
+  "conda_root": "/opt/conda",
+  "cache_root": "/data/model-cache",
+  "python": {
+    "lyra": "/opt/envs/scoring/bin/python"
+  },
+  "path_map": {
+    "@CONDA_ROOT@/envs/lyra2": "/opt/envs/lyra2",
+    "@CONDA_ROOT@/envs/reaim": "/opt/envs/scoring",
+    "@CONDA_ROOT@/envs/cuda128": "/usr/local/cuda",
+    "@WORKSPACE@/baselines/venv_observer": "/opt/envs/observer",
+    "@WORKSPACE@/analysis/reaim/tools/bin/ffmpeg": "/usr/bin/ffmpeg",
+    "@WORKSPACE@/vipe/.venv/bin/python": "/opt/envs/vipe/bin/python"
+  }
+}

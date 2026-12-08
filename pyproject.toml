@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reaim"
+version = "1.0.0"
+description = "Re-Aim: correcting trajectory drift in frozen video world models"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=10", "opencv-python-headless>=4.8", "huggingface-hub>=0.24"]
+
+[project.urls]
+Homepage = "https://alicaank.github.io/Re-Aim/"
+Paper = "https://arxiv.org/abs/2612.07976"
+Repository = "https://github.com/alicaank/Re-Aim"
+
+[project.optional-dependencies]
+test = ["pytest>=7", "opencv-python-headless>=4.8"]
+
+[project.scripts]
+reaim = "camera_loop.cli.reaim:main"
+camera-loop = "camera_loop.cli.camera_loop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"camera_loop.world_models" = ["profiles.json", "repos.json", "native_setup.sh", "patches/**/*", "adapters/**/*"]
+"camera_loop.evaluation" = ["vipe_eval/*"]
+
+[tool.setuptools.exclude-package-data]
+"camera_loop.world_models" = ["**/__pycache__/*", "**/*.pyc"]
+"camera_loop.evaluation" = ["**/__pycache__/*", "**/*.pyc"]

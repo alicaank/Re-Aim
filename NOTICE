@@ -1,0 +1,21 @@
+Re-Aim
+Copyright 2026 The Re-Aim Authors
+
+The original Re-Aim code in this repository (the controller, model adapters, command-line tools,
+examples and tests) is licensed under the Apache License, Version 2.0; see LICENSE.
+
+No upstream model code is copied into this repository. The upstream repositories are cloned at the
+revisions pinned in src/camera_loop/world_models/repos.json, and the small patches in
+src/camera_loop/world_models/patches/ are applied to them. The patches contain lines of the upstream
+code and remain under the licenses of their upstream projects:
+
+  lyra.patch       Lyra-2 (NVIDIA)                    patches/licenses/lyra.LICENSE
+  sana.patch       SANA (NVIDIA)                      patches/licenses/sana.LICENSE
+  dreamx.patch     DreamX-World                       patches/licenses/dreamx.LICENSE
+  worldplay.patch  Tencent HY-WorldPlay               patches/licenses/worldplay.LICENSE
+                   (Tencent HY-WorldPlay Community License Agreement, territory-limited)
+  worldwarp.patch  WorldWarp                          no license notice in the pinned revision; no
+                                                      additional rights are granted for those lines
+
+Model weights, training data and evaluation data are not included. Their availability and terms
+are set by their respective owners.
